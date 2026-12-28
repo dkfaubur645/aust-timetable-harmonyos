@@ -83,12 +83,12 @@ export async function exportBackupToFile(
   if (uris.length === 0) {
     return false;
   }
-  const file: fileIo.File = fileIo.openSync(uris[0], fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.TRUNC);
+  const file: fileIo.File = await fileIo.open(uris[0], fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.TRUNC);
   try {
     const bytes: Uint8Array = utf8Encode(jsonStr);
-    fileIo.writeSync(file.fd, bytes.buffer);
+    await fileIo.write(file.fd, bytes.buffer);
   } finally {
-    fileIo.closeSync(file);
+    await fileIo.close(file);
   }
   return true;
 }
